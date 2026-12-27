@@ -4,131 +4,345 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>دعوة زفاف أحمد وروان</title>
+<title>أحمد وروان | دعوة زفاف</title>
+
 <style>
 *{box-sizing:border-box}
+
+:root{
+  --navy:#07152f;
+  --navy2:#10264a;
+  --gold:#d8b66e;
+  --lightgold:#f5e4b5;
+}
+
 body{
-margin:0;
-font-family:Tahoma,Arial,sans-serif;
-background:#240d18;
-color:#f8e9c5;
-text-align:center;
+  margin:0;
+  font-family:Tahoma,Arial,sans-serif;
+  color:var(--lightgold);
+  text-align:center;
+  background:
+    radial-gradient(ellipse at top,#203b63 0%,#0b1b38 48%,#040b1b 100%);
+  min-height:100vh;
+  overflow-x:hidden;
 }
+
 .hero{
-min-height:100vh;
-display:flex;
-align-items:center;
-justify-content:center;
-padding:25px;
-background:radial-gradient(circle,#632b40,#180912);
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:28px 15px;
+  position:relative;
+  overflow:hidden;
 }
+
+.hero:before,.hero:after{
+  content:"✦";
+  position:absolute;
+  color:var(--gold);
+  font-size:25px;
+  opacity:.55;
+  animation:twinkle 3s infinite alternate;
+}
+.hero:before{top:12%;right:12%}
+.hero:after{bottom:13%;left:12%}
+
 .card{
-width:100%;
-max-width:480px;
-padding:35px 22px;
-border:1px solid #d6b36a;
-border-radius:22px;
-background:linear-gradient(145deg,#401a2b,#210d18);
-box-shadow:0 0 35px #0008;
+  width:100%;
+  max-width:500px;
+  padding:32px 22px;
+  position:relative;
+  border:1px solid var(--gold);
+  border-radius:8px;
+  outline:1px solid #b18b47;
+  outline-offset:7px;
+  background:linear-gradient(145deg,#132b50,#07152f 65%,#102344);
+  box-shadow:0 0 45px #000b,0 0 22px #d8b66e22;
 }
-.gold{color:#e6c477}
-h1{font-size:35px;margin:20px 0}
-.names{font-size:36px;color:#f1d28d;margin:25px 0}
-p{line-height:2}
+
+.card:before,.card:after{
+  content:"❖";
+  position:absolute;
+  color:var(--gold);
+  font-size:25px;
+}
+.card:before{top:10px;right:13px}
+.card:after{bottom:10px;left:13px}
+
+.gold{color:var(--gold)}
+.small-title{
+  letter-spacing:2px;
+  font-size:14px;
+  color:var(--gold);
+}
+
+h1{
+  font-size:34px;
+  margin:18px 0;
+  line-height:1.6;
+}
+h2{font-size:25px}
+p{line-height:2.1}
+
+.ornament{
+  color:var(--gold);
+  font-size:23px;
+  margin:15px 0;
+  letter-spacing:8px;
+}
+
+#welcome{padding:15px 0 25px}
+.envelope-wrap{
+  margin:35px auto 25px;
+  width:190px;
+  height:135px;
+  position:relative;
+  cursor:pointer;
+  perspective:700px;
+  animation:float 3s ease-in-out infinite;
+}
 .envelope{
-font-size:75px;
-cursor:pointer;
-margin:20px;
-animation:pulse 1.8s infinite;
+  position:absolute;
+  inset:0;
+  background:linear-gradient(145deg,#f5df9f,#b98c40);
+  border-radius:7px;
+  box-shadow:0 12px 30px #0008;
+  overflow:hidden;
 }
-@keyframes pulse{
-50%{transform:scale(1.08)}
+.envelope:before{
+  content:"";
+  position:absolute;
+  bottom:0;left:0;
+  width:0;height:0;
+  border-left:95px solid transparent;
+  border-right:95px solid transparent;
+  border-bottom:85px solid #d2aa5b;
+  z-index:2;
 }
-#invitation{display:none}
+.envelope:after{
+  content:"";
+  position:absolute;
+  top:0;left:0;
+  width:0;height:0;
+  border-left:95px solid transparent;
+  border-right:95px solid transparent;
+  border-top:78px solid #f8e6b6;
+  transform-origin:top;
+  z-index:3;
+  animation:flap 2.5s infinite;
+}
+.seal{
+  position:absolute;
+  z-index:4;
+  top:52px;
+  left:75px;
+  width:40px;height:40px;
+  border-radius:50%;
+  background:#8e6329;
+  color:#ffe8ad;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  border:2px solid #f5d994;
+  font-size:20px;
+}
+
 button,.link{
-background:#d5b16a;
-color:#321625;
-border:0;
-border-radius:30px;
-padding:14px 25px;
-font-size:17px;
-font-weight:bold;
-cursor:pointer;
-text-decoration:none;
-display:inline-block;
-margin:10px;
+  display:inline-block;
+  background:linear-gradient(135deg,#f5e3b1,#c39a50);
+  color:#10203b;
+  border:1px solid #fff0c4;
+  border-radius:30px;
+  padding:13px 25px;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+  text-decoration:none;
+  margin:10px 5px;
+  box-shadow:0 5px 18px #0005;
+  transition:.3s;
 }
+button:hover,.link:hover{transform:translateY(-3px)}
+
+#invitation{display:none;animation:appear 1.2s ease}
+
+.names{
+  font-size:38px;
+  color:#f4d994;
+  margin:22px 0;
+  text-shadow:0 0 18px #d8b66e55;
+}
+
 .details{
-border-top:1px solid #b99b63;
-border-bottom:1px solid #b99b63;
-padding:20px 0;
-margin:25px 0;
+  border-top:1px solid #b99451;
+  border-bottom:1px solid #b99451;
+  padding:20px 8px;
+  margin:25px 0;
+  background:#ffffff08;
+}
+.details p{margin:8px 0}
+.details h3{color:var(--gold)}
+
+.countdown-box{
+  border:1px solid #b99451;
+  padding:15px 8px;
+  border-radius:8px;
+  margin:20px 0;
+  background:#ffffff08;
 }
 #countdown{
-font-size:21px;
-color:#f2d18c;
-line-height:2;
+  color:#f5d994;
+  font-size:18px;
+  line-height:2.2;
+  font-weight:bold;
 }
-.footer{font-size:13px;color:#d5b16a;margin-top:25px}
+
+.footer{
+  color:var(--gold);
+  font-size:14px;
+  margin-top:25px;
+  line-height:2;
+}
+
+.sparkle{
+  color:var(--gold);
+  animation:twinkle 2s infinite alternate;
+}
+
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-10px)}
+}
+@keyframes flap{
+  0%,100%{transform:rotateX(0)}
+  50%{transform:rotateX(30deg)}
+}
+@keyframes twinkle{
+  from{opacity:.25;transform:scale(.8)}
+  to{opacity:1;transform:scale(1.2)}
+}
+@keyframes appear{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+@media(max-width:380px){
+  .names{font-size:31px}
+  h1{font-size:29px}
+  .card{padding:28px 15px}
+}
 </style>
 </head>
+
 <body>
+
 <div class="hero">
 <div class="card">
+
 <div id="welcome">
-<div class="gold">بسم الله الرحمن الرحيم</div>
-<div class="envelope" onclick="openInvitation()">💌</div>
-<h2 class="gold">دعوة زفاف</h2>
-<p>اضغط على الظرف لفتح دعوتك</p>
-<button onclick="openInvitation()">افتح الدعوة ❤️</button>
+  <div class="small-title">بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيم</div>
+  <div class="ornament">✦ ❖ ✦</div>
+
+  <h1 class="gold">دعوة إلى ليلة العمر</h1>
+
+  <div class="envelope-wrap" onclick="openInvitation()">
+    <div class="envelope"></div>
+    <div class="seal">♥</div>
+  </div>
+
+  <p>بكل الحب ندعوكم لمشاركتنا أجمل لحظات العمر</p>
+  <button onclick="openInvitation()">افتح دعوتك ♥</button>
+  <div class="ornament">✦ ❖ ✦</div>
 </div>
 
 <div id="invitation">
-<div class="gold">بسم الله الرحمن الرحيم</div>
-<p>بكل الحب والسعادة نتشرف بدعوتكم لحضور حفل زفاف</p>
-<div class="names">أحمد <span class="gold">♥</span> روان</div>
-<p>وبوجودكم تكتمل فرحتنا</p>
-<div class="details">
-<h3 class="gold">موعد ليلة العمر</h3>
-<p>الخميس 30 سبتمبر 2027</p>
-<p>من الساعة 7 مساءً إلى 12 صباحاً</p>
-<h3 class="gold">مكان الحفل</h3>
-<p>L’Amour VIP Hall</p>
-<p>ميدان الرماية</p>
+
+  <div class="small-title">بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيم</div>
+  <div class="ornament">✦ ❖ ✦</div>
+
+  <p>بكل الحب والسعادة نتشرف بدعوتكم لحضور حفل زفاف</p>
+
+  <div class="names">
+    أحمد <span class="gold">♥</span> روان
+  </div>
+
+  <p>وبوجودكم تكتمل فرحتنا</p>
+
+  <div class="ornament">❖ ✦ ❖</div>
+
+  <div class="details">
+    <h3>✧ موعد ليلة العمر ✧</h3>
+    <p>الخميس</p>
+    <h2 class="gold">30 سبتمبر 2027</h2>
+    <p>من الساعة 7 مساءً إلى 12 صباحاً</p>
+
+    <div class="ornament">✦</div>
+
+    <h3>✧ مكان الحفل ✧</h3>
+    <h2 class="gold">L’Amour VIP Hall</h2>
+    <p>ميدان الرماية</p>
+
+    <a class="link"
+       href="https://www.google.com/maps/search/?api=1&query=L%27Amour+VIP+Hall+Midan+Al+Remaya"
+       target="_blank" rel="noopener">
+       📍 موقع القاعة
+    </a>
+  </div>
+
+  <div class="countdown-box">
+    <h3 class="gold">الوقت المتبقي على فرحتنا</h3>
+    <div id="countdown">جارٍ الحساب...</div>
+  </div>
+
+  <div class="ornament">✦ ❖ ✦</div>
+
+  <h2 class="gold">ننتظركم بكل الحب</h2>
+  <p>حضوركم يسعدنا ويكمل فرحتنا</p>
+
+  <div class="footer">
+    أحمد وروان
+    <br>
+    <span class="sparkle">♥ ♥ ♥</span>
+    <br>
+    ليلة تجمعنا بكم وتبقى ذكرى جميلة في قلوبنا
+  </div>
+
 </div>
-<h3 class="gold">الوقت المتبقي على فرحتنا</h3>
-<div id="countdown">جارٍ الحساب...</div>
-<a class="link"
-href="https://www.google.com/maps/search/?api=1&query=L%27Amour+VIP+Hall+Midan+Al+Remaya"
-target="_blank">📍 موقع القاعة</a>
-<div class="footer">
-حضوركم يسعدنا ويكمل فرحتنا ❤️
 </div>
 </div>
-</div>
-</div>
+
 <script>
 function openInvitation(){
-document.getElementById("welcome").style.display="none";
-document.getElementById("invitation").style.display="block";
+  document.getElementById("welcome").style.display="none";
+  document.getElementById("invitation").style.display="block";
+  window.scrollTo({top:0,behavior:"smooth"});
 }
+
 function updateCountdown(){
-const wedding=new Date("2027-09-30T19:00:00+03:00").getTime();
-const now=new Date().getTime();
-const diff=wedding-now;
-if(diff<=0){
-document.getElementById("countdown").innerHTML="أهلاً بكم في فرحتنا ❤️";
-return;
+  const wedding = new Date("2027-09-30T19:00:00+03:00").getTime();
+  const now = Date.now();
+  const diff = wedding-now;
+  const box = document.getElementById("countdown");
+
+  if(diff<=0){
+    box.innerHTML="أهلاً بكم في فرحتنا ♥";
+    return;
+  }
+
+  const days=Math.floor(diff/86400000);
+  const hours=Math.floor((diff%86400000)/3600000);
+  const minutes=Math.floor((diff%3600000)/60000);
+  const seconds=Math.floor((diff%60000)/1000);
+
+  box.innerHTML=
+    days+" يوم · "+hours+" ساعة<br>"+
+    minutes+" دقيقة · "+seconds+" ثانية";
 }
-const days=Math.floor(diff/(1000*60*60*24));
-const hours=Math.floor((diff%(1000*60*60*24))/(1000*60*60));
-const minutes=Math.floor((diff%(1000*60*60))/(1000*60));
-const seconds=Math.floor((diff%(1000*60))/1000);
-document.getElementById("countdown").innerHTML=
-days+" يوم · "+hours+" ساعة · "+minutes+" دقيقة · "+seconds+" ثانية";
-}
+
 setInterval(updateCountdown,1000);
 updateCountdown();
 </script>
+
 </body>
 </html>
