@@ -7,96 +7,260 @@
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;min-height:100vh;font-family:Tahoma,Arial,sans-serif;
+ margin:0;
+ min-height:100vh;
+ font-family:Tahoma,Arial,sans-serif;
  color:#f8e6b0;
- background:radial-gradient(circle at center,#172b50,#071329 75%);
- text-align:center;overflow-x:hidden;
+ background:
+ radial-gradient(ellipse at top,#20375b 0%,#0b1933 48%,#050d1d 100%);
+ text-align:center;
+ overflow-x:hidden;
 }
-#goldParticles{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
-.page{
- position:relative;z-index:2;min-height:100vh;padding:35px 18px;
- display:flex;flex-direction:column;align-items:center;justify-content:center;
+#goldParticles{
+ position:fixed;
+ inset:0;
+ width:100%;
+ height:100%;
+ pointer-events:none;
+ z-index:1;
 }
 .envelope-screen{
- position:fixed;inset:0;z-index:10;display:flex;align-items:center;
- justify-content:center;flex-direction:column;background:rgba(5,15,35,.90);padding:20px;
+ position:fixed;
+ inset:0;
+ z-index:10;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ flex-direction:column;
+ background:rgba(4,12,29,.94);
+ padding:20px;
 }
 .envelope{
- width:min(300px,85vw);height:190px;position:relative;cursor:pointer;
- background:linear-gradient(145deg,#d8b45e,#92702c);
- border:2px solid #f9df91;border-radius:8px;
- box-shadow:0 12px 40px #0009;display:flex;align-items:center;justify-content:center;
+ width:min(310px,85vw);
+ height:195px;
+ position:relative;
+ cursor:pointer;
+ background:linear-gradient(145deg,#f0d38a,#a77c32 55%,#d8b45e);
+ border:2px solid #f9df91;
+ border-radius:8px;
+ box-shadow:0 15px 55px #0009,0 0 25px #d8b45e44;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ animation:floatEnvelope 3s ease-in-out infinite;
 }
 .envelope:before{
- content:"";position:absolute;inset:0;
- background:linear-gradient(35deg,transparent 49%,#f1d17c 50%,transparent 51%);
+ content:"";
+ position:absolute;
+ inset:0;
+ background:linear-gradient(35deg,transparent 49%,#f8df9a 50%,transparent 51%);
 }
 .envelope:after{
- content:"";position:absolute;inset:0;
+ content:"";
+ position:absolute;
+ inset:0;
  background:linear-gradient(-35deg,transparent 49%,#c69d49 50%,transparent 51%);
 }
 .seal{
- z-index:2;width:55px;height:55px;border-radius:50%;
- background:#14264a;border:2px solid #f8df9a;
- display:grid;place-items:center;font-size:25px;
+ z-index:2;
+ width:58px;
+ height:58px;
+ border-radius:50%;
+ background:linear-gradient(145deg,#172a4c,#07152d);
+ border:2px solid #f8df9a;
+ display:grid;
+ place-items:center;
+ font-size:26px;
+ color:#f5d487;
+ box-shadow:0 0 15px #f5d48766;
 }
-.hint{margin-top:25px;color:#f6d98d;font-size:17px}
-h1{font-size:38px;color:#f5d487;margin:10px}
-.names{
- font-size:32px;margin:18px 0;color:#fff0c5;
- display:flex;align-items:center;justify-content:center;gap:18px;
+.hint{
+ margin-top:28px;
+ color:#f6d98d;
+ font-size:17px;
+ animation:glow 2s infinite alternate;
 }
-.names .separator{
- display:inline-block;width:2px;height:42px;
- background:linear-gradient(to bottom,transparent,#f5d487,transparent);
- box-shadow:0 0 8px #e8c879;
-}
-.gold-line{width:150px;height:1px;background:#d9b45f;margin:22px auto}
-.section{
- width:min(650px,100%);margin:18px auto;padding:22px;
- border:1px solid #b99751;border-radius:16px;
- background:#ffffff09;line-height:2;
-}
-.verse{font-size:19px;line-height:2.2}
-.date{font-size:24px;color:#ffe1a0}
-.details{font-size:19px}
-.countdown{
- display:flex;justify-content:center;gap:10px;flex-wrap:wrap;
- direction:rtl;margin-top:15px;
-}
-.unit{
- min-width:65px;padding:12px 8px;
- background:#ffffff12;border:1px solid #b99751;border-radius:10px;
-}
-.unit strong{display:block;font-size:24px;color:#ffe1a0}
-.unit small{font-size:12px}
-.contact a{
- display:block;color:#ffe2a0;text-decoration:none;
- padding:8px;border-bottom:1px solid #ffffff20;
-}
-button{
- background:linear-gradient(135deg,#e8c879,#a77c32);
- color:#10203c;border:0;border-radius:30px;
- padding:12px 25px;font-size:16px;font-weight:bold;
- cursor:pointer;margin:12px;
+.page{
+ position:relative;
+ z-index:2;
+ min-height:100vh;
+ padding:35px 18px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
 }
 .hidden{display:none}
-footer{padding:25px;color:#cdbb91}
+.content{
+ width:100%;
+ animation:appear 1.3s ease both;
+}
+.ornament{
+ color:#e9c46a;
+ font-size:25px;
+ letter-spacing:9px;
+ margin:8px 0;
+}
+h1{
+ font-size:38px;
+ color:#f5d487;
+ margin:12px 0;
+ text-shadow:0 0 15px #d8b45e55;
+}
+.names{
+ font-size:35px;
+ margin:22px 0;
+ color:#fff0c5;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:19px;
+ text-shadow:0 0 18px #e8c87955;
+}
+.names .separator{
+ display:inline-block;
+ width:2px;
+ height:46px;
+ border-radius:5px;
+ background:linear-gradient(to bottom,transparent,#f5d487 20%,#fff0bc 50%,#f5d487 80%,transparent);
+ box-shadow:0 0 10px #e8c879;
+}
+.gold-line{
+ width:160px;
+ height:1px;
+ background:linear-gradient(to right,transparent,#e8c879,transparent);
+ margin:23px auto;
+}
+.section{
+ width:min(650px,100%);
+ margin:17px auto;
+ padding:24px 18px;
+ border:1px solid #b99751;
+ border-radius:17px;
+ background:linear-gradient(145deg,#ffffff0c,#ffffff04);
+ box-shadow:0 8px 30px #0002,inset 0 0 20px #d8b45e08;
+ line-height:2;
+ position:relative;
+ overflow:hidden;
+}
+.section:before{
+ content:"";
+ position:absolute;
+ top:0;
+ right:20%;
+ width:60%;
+ height:1px;
+ background:linear-gradient(to right,transparent,#f5d487,transparent);
+}
+.section h2{
+ color:#f2d18a;
+ font-size:23px;
+ margin:0 0 12px;
+}
+.verse{
+ font-size:19px;
+ line-height:2.3;
+ color:#fff0c5;
+}
+.date{
+ font-size:25px;
+ color:#ffe1a0;
+ margin:12px 0;
+}
+.details{font-size:18px}
+.countdown{
+ display:flex;
+ justify-content:center;
+ gap:10px;
+ flex-wrap:wrap;
+ direction:rtl;
+ margin-top:18px;
+}
+.unit{
+ min-width:68px;
+ padding:13px 8px;
+ background:linear-gradient(145deg,#ffffff15,#ffffff05);
+ border:1px solid #b99751;
+ border-radius:12px;
+}
+.unit strong{
+ display:block;
+ font-size:25px;
+ color:#ffe1a0;
+}
+.unit small{
+ font-size:12px;
+ color:#d9c69b;
+}
+.contact a{
+ display:block;
+ color:#ffe2a0;
+ text-decoration:none;
+ padding:11px 5px;
+ border-bottom:1px solid #ffffff20;
+ font-size:16px;
+ transition:.3s;
+}
+.contact a:last-child{border-bottom:none}
+.contact a:active{
+ color:white;
+ background:#ffffff12;
+}
+.map-button,.music-button{
+ display:inline-block;
+ background:linear-gradient(135deg,#f1d58d,#b88c40);
+ color:#10203c;
+ border:1px solid #f8e4ad;
+ border-radius:30px;
+ padding:13px 25px;
+ font-size:16px;
+ font-weight:bold;
+ cursor:pointer;
+ margin:12px;
+ box-shadow:0 5px 18px #0003;
+}
+footer{
+ padding:22px 10px;
+ color:#cdbb91;
+ font-size:14px;
+}
+@keyframes floatEnvelope{
+ 0%,100%{transform:translateY(0)}
+ 50%{transform:translateY(-9px)}
+}
+@keyframes glow{
+ from{text-shadow:0 0 4px #e8c879}
+ to{text-shadow:0 0 17px #f5d487}
+}
+@keyframes appear{
+ from{opacity:0;transform:translateY(18px)}
+ to{opacity:1;transform:translateY(0)}
+}
+@media(max-width:480px){
+ h1{font-size:32px}
+ .names{font-size:30px}
+ .verse{font-size:17px}
+ .section{padding:20px 13px}
+ .date{font-size:22px}
+}
 </style>
 </head>
 <body>
 <canvas id="goldParticles"></canvas>
 <div class="envelope-screen" id="envelopeScreen">
+ <div class="ornament">✧ ✦ ✧</div>
  <div class="envelope" onclick="openInvitation()">
   <div class="seal">♥</div>
  </div>
  <div class="hint">اضغط على الظرف لفتح الدعوة</div>
+ <div class="ornament">✧ ✦ ✧</div>
 </div>
 <audio id="weddingMusic" preload="auto" loop>
  <source src="music.mp3.mp3" type="audio/mpeg">
 </audio>
 <main class="page hidden" id="invitation">
- <div class="gold-line"></div>
+<div class="content">
+ <div class="ornament">✧ ✦ ✧</div>
  <p>بسم الله الرحمن الرحيم</p>
  <h1>دعوة زفاف</h1>
  <div class="names">
@@ -109,24 +273,26 @@ footer{padding:25px;color:#cdbb91}
   ﴿ وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنْفُسِكُمْ
   أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم
   مَّوَدَّةً وَرَحْمَةً ﴾
-  <br>سورة الروم – الآية 21
+  <br>
+  سورة الروم – الآية 21
  </section>
  <section class="section">
   <p>بكل الحب والسعادة نتشرف بدعوتكم لمشاركتنا فرحتنا</p>
   <div class="date">الخميس 30 سبتمبر 2027</div>
   <div class="details">من الساعة 7 مساءً حتى 12 صباحًا</div>
+  <div class="ornament">❖</div>
  </section>
  <section class="section">
   <h2>مكان الحفل</h2>
   <div class="details">L’Amour VIP Hall</div>
   <div class="details">ميدان الرماية</div>
   <a href="https://www.google.com/maps/search/?api=1&query=L%27Amour+VIP+Hall+Midan+Al+Remaya" target="_blank">
-   <button>اضغط هنا للوصول إلى القاعة 📍</button>
+   <button class="map-button">الوصول إلى القاعة 📍</button>
   </a>
  </section>
  <section class="section">
   <h2>الوقت المتبقي على فرحتنا</h2>
-  <div class="countdown" id="countdown">
+  <div class="countdown">
    <div class="unit"><strong id="days">--</strong><small>يوم</small></div>
    <div class="unit"><strong id="hours">--</strong><small>ساعة</small></div>
    <div class="unit"><strong id="minutes">--</strong><small>دقيقة</small></div>
@@ -141,21 +307,31 @@ footer{padding:25px;color:#cdbb91}
   <a href="tel:+201158374479">محمود محمد حلمي<br>01158374479</a>
   <a href="tel:+201124051419">عبدالله أحمد إسماعيل<br>01124051419</a>
  </section>
- <button onclick="toggleMusic()" id="musicButton">إيقاف الموسيقى ♫</button>
+ <button class="music-button" onclick="toggleMusic()" id="musicButton">
+  إيقاف الموسيقى ♫
+ </button>
+ <div class="ornament">✧ ✦ ✧</div>
  <footer>نسعد بوجودكم ومشاركتكم أجمل لحظاتنا ❤️</footer>
+</div>
 </main>
 <script>
 function openInvitation(){
  document.getElementById("envelopeScreen").style.display="none";
  document.getElementById("invitation").classList.remove("hidden");
  const music=document.getElementById("weddingMusic");
- music.play().catch(()=>{});
+ music.play().then(()=>{
+  document.getElementById("musicButton").textContent="إيقاف الموسيقى ♫";
+ }).catch(()=>{
+  document.getElementById("musicButton").textContent="تشغيل الموسيقى ♫";
+ });
 }
 function toggleMusic(){
  const music=document.getElementById("weddingMusic");
  const button=document.getElementById("musicButton");
  if(music.paused){
-  music.play().then(()=>button.textContent="إيقاف الموسيقى ♫").catch(()=>{});
+  music.play().then(()=>{
+   button.textContent="إيقاف الموسيقى ♫";
+  }).catch(()=>{});
  }else{
   music.pause();
   button.textContent="تشغيل الموسيقى ♫";
@@ -163,9 +339,7 @@ function toggleMusic(){
 }
 const weddingDate=new Date("2027-09-30T19:00:00").getTime();
 function updateCountdown(){
- const now=Date.now();
- let diff=weddingDate-now;
- if(diff<0)diff=0;
+ let diff=Math.max(0,weddingDate-Date.now());
  document.getElementById("days").textContent=Math.floor(diff/86400000);
  document.getElementById("hours").textContent=Math.floor(diff/3600000)%24;
  document.getElementById("minutes").textContent=Math.floor(diff/60000)%60;
@@ -173,32 +347,37 @@ function updateCountdown(){
 }
 updateCountdown();
 setInterval(updateCountdown,1000);
+// Golden particles
 const canvas=document.getElementById("goldParticles");
 const ctx=canvas.getContext("2d");
 let particles=[];
 function resizeCanvas(){
  canvas.width=window.innerWidth;
  canvas.height=window.innerHeight;
- const count=Math.min(75,Math.floor(canvas.width*canvas.height/11000));
+ const count=Math.min(85,Math.floor(canvas.width*canvas.height/9500));
  particles=Array.from({length:count},()=>({
   x:Math.random()*canvas.width,
   y:Math.random()*canvas.height,
-  r:Math.random()*2+0.5,
-  speed:Math.random()*0.35+0.08,
-  alpha:Math.random()
+  r:Math.random()*1.8+.5,
+  speed:Math.random()*.35+.08,
+  alpha:Math.random()*.7+.2,
+  phase:Math.random()*6.28
  }));
 }
 function animateGoldParticles(){
  ctx.clearRect(0,0,canvas.width,canvas.height);
  particles.forEach(p=>{
   p.y-=p.speed;
-  p.alpha+=Math.random()*0.025-0.012;
-  p.alpha=Math.max(0.15,Math.min(0.9,p.alpha));
-  if(p.y<0){p.y=canvas.height;p.x=Math.random()*canvas.width;}
+  p.phase+=.025;
+  const opacity=Math.max(.1,Math.min(.9,p.alpha+Math.sin(p.phase)*.2));
+  if(p.y<0){
+   p.y=canvas.height;
+   p.x=Math.random()*canvas.width;
+  }
   ctx.beginPath();
   ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
-  ctx.fillStyle="rgba(238,195,100,"+p.alpha+")";
-  ctx.shadowBlur=10;
+  ctx.fillStyle="rgba(238,195,100,"+opacity+")";
+  ctx.shadowBlur=9;
   ctx.shadowColor="#e9c46a";
   ctx.fill();
  });
