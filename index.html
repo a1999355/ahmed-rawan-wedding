@@ -1,542 +1,658 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#07152d">
-  <title>دعوة زفاف أحمد و R</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07152d">
+<title>دعوة زفاف أحمد و R</title>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <style>
-    * { box-sizing: border-box; }
+<style>
+* {
+  box-sizing: border-box;
+}
 
-    body {
-      margin: 0;
-      min-height: 100vh;
-      color: #f8edcf;
-      font-family: 'Cairo', sans-serif;
-      text-align: center;
-      background:
-        radial-gradient(ellipse at top, #19345c 0%, transparent 65%),
-        linear-gradient(145deg, #061126, #102747 55%, #050d1d);
-      overflow-x: hidden;
-    }
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: #f8edcf;
+  font-family: 'Cairo', sans-serif;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at top, #19345c 0%, transparent 65%),
+    linear-gradient(145deg, #061126, #102747 55%, #050d1d);
+  overflow-x: hidden;
+}
 
-    .page {
-      min-height: 100vh;
-      padding: 28px 16px 45px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
+/* خلفية الذرات الذهبية */
+#goldParticles {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  opacity: .85;
+}
 
-    .invitation {
-      position: relative;
-      width: 100%;
-      max-width: 650px;
-      padding: 38px 22px;
-      border: 2px solid #c9a65b;
-      outline: 1px solid rgba(201,166,91,.35);
-      outline-offset: 7px;
-      background: rgba(5,17,37,.78);
-      box-shadow: 0 0 45px rgba(0,0,0,.45);
-      border-radius: 5px;
-    }
+.page {
+  min-height: 100vh;
+  padding: 35px 16px 45px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
 
-    .ornament {
-      color: #d9b76c;
-      font-size: 27px;
-      letter-spacing: 8px;
-      margin: 4px 0 18px;
-    }
+.invitation {
+  position: relative;
+  width: 100%;
+  max-width: 650px;
+  padding: 38px 22px;
+  border: 2px solid #c9a65b;
+  outline: 1px solid rgba(201,166,91,.35);
+  outline-offset: 7px;
+  background: rgba(5,17,37,.82);
+  box-shadow: 0 0 45px rgba(0,0,0,.45);
+  border-radius: 5px;
+}
 
-    .small-title {
-      color: #e2c783;
-      font-size: 15px;
-      letter-spacing: 2px;
-    }
+.ornament {
+  color: #d9b76c;
+  font-size: 27px;
+  letter-spacing: 8px;
+  margin: 4px 0 18px;
+}
 
-    .verse {
-      max-width: 520px;
-      margin: 25px auto;
-      color: #f5e6c1;
-      font-family: 'Amiri', serif;
-      font-size: 25px;
-      line-height: 2;
-    }
+.small-title {
+  color: #e2c783;
+  font-size: 15px;
+  letter-spacing: 2px;
+}
 
-    .verse-source {
-      color: #d4b66e;
-      font-size: 13px;
-      margin-top: -14px;
-    }
+.verse {
+  max-width: 520px;
+  margin: 25px auto;
+  color: #f5e6c1;
+  font-family: 'Amiri', serif;
+  font-size: 25px;
+  line-height: 2;
+}
 
-    .names {
-      font-family: 'Amiri', serif;
-      font-size: clamp(48px, 11vw, 76px);
-      font-weight: 700;
-      color: #e8c77b;
-      line-height: 1.6;
-      text-shadow: 0 3px 18px rgba(218,179,95,.2);
-      margin: 15px 0;
-    }
+.verse-source {
+  color: #d4b66e;
+  font-size: 13px;
+  margin-top: -14px;
+}
 
-    .ampersand {
-      color: #fff1d0;
-      font-size: .65em;
-      padding: 0 9px;
-    }
+.names {
+  font-family: 'Amiri', serif;
+  font-size: clamp(48px, 11vw, 76px);
+  font-weight: 700;
+  color: #e8c77b;
+  line-height: 1.6;
+  text-shadow: 0 3px 18px rgba(218,179,95,.2);
+  margin: 15px 0;
+}
 
-    .subtitle {
-      color: #e9d8ae;
-      font-size: 17px;
-      line-height: 2;
-    }
+.ampersand {
+  color: #fff1d0;
+  font-size: .65em;
+  padding: 0 9px;
+}
 
-    .gold-line {
-      width: 75%;
-      max-width: 300px;
-      height: 1px;
-      margin: 25px auto;
-      background: linear-gradient(90deg, transparent, #d5b36b, transparent);
-    }
+.subtitle {
+  color: #e9d8ae;
+  font-size: 17px;
+  line-height: 2;
+}
 
-    .details {
-      margin: 25px auto;
-      line-height: 2.2;
-      font-size: 17px;
-      color: #f8edcf;
-    }
+.gold-line {
+  width: 75%;
+  max-width: 300px;
+  height: 1px;
+  margin: 25px auto;
+  background: linear-gradient(90deg, transparent, #d5b36b, transparent);
+}
 
-    .details strong {
-      color: #e5c477;
-      font-weight: 700;
-    }
+.details {
+  margin: 25px auto;
+  line-height: 2.2;
+  font-size: 17px;
+  color: #f8edcf;
+}
 
-    .date {
-      font-family: 'Amiri', serif;
-      font-size: 29px;
-      color: #e9c979;
-      margin: 12px 0;
-    }
+.details strong {
+  color: #e5c477;
+  font-weight: 700;
+}
 
-    .countdown {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      direction: rtl;
-      margin: 25px auto;
-    }
+.date {
+  font-family: 'Amiri', serif;
+  font-size: 29px;
+  color: #e9c979;
+  margin: 12px 0;
+}
 
-    .time-box {
-      min-width: 75px;
-      padding: 12px 8px;
-      border: 1px solid rgba(214,181,107,.6);
-      border-radius: 7px;
-      background: rgba(255,255,255,.04);
-    }
+.countdown {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  direction: rtl;
+  margin: 25px auto;
+}
 
-    .time-box b {
-      display: block;
-      color: #edcf88;
-      font-size: 25px;
-    }
+.time-box {
+  min-width: 75px;
+  padding: 12px 8px;
+  border: 1px solid rgba(214,181,107,.6);
+  border-radius: 7px;
+  background: rgba(255,255,255,.04);
+}
 
-    .time-box span {
-      color: #e9dcbf;
-      font-size: 12px;
-    }
+.time-box b {
+  display: block;
+  color: #edcf88;
+  font-size: 25px;
+}
 
-    .action {
-      display: inline-block;
-      text-decoration: none;
-      border: 1px solid #d7b66d;
-      border-radius: 30px;
-      padding: 11px 25px;
-      margin: 8px;
-      color: #f7e7bd;
-      background: linear-gradient(135deg, #8e6b30, #b79550);
-      font-family: 'Cairo', sans-serif;
-      font-size: 14px;
-      cursor: pointer;
-      transition: .3s;
-    }
+.time-box span {
+  color: #e9dcbf;
+  font-size: 12px;
+}
 
-    .action:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 5px 20px rgba(218,179,95,.2);
-    }
+.action {
+  display: inline-block;
+  text-decoration: none;
+  border: 1px solid #d7b66d;
+  border-radius: 30px;
+  padding: 11px 25px;
+  margin: 8px;
+  color: #f7e7bd;
+  background: linear-gradient(135deg, #8e6b30, #b79550);
+  font-family: 'Cairo', sans-serif;
+  font-size: 14px;
+  cursor: pointer;
+  transition: .3s;
+}
 
-    .music-button {
-      background: transparent;
-      color: #e9ca80;
-    }
+.action:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 20px rgba(218,179,95,.2);
+}
 
-    .contacts-title {
-      color: #e9ca80;
-      font-family: 'Amiri', serif;
-      font-size: 27px;
-      margin-bottom: 8px;
-    }
+.music-button {
+  background: transparent;
+  color: #e9ca80;
+}
 
-    .contacts-subtitle {
-      color: #d4c29d;
-      font-size: 13px;
-      margin-bottom: 20px;
-    }
+.contacts-title {
+  color: #e9ca80;
+  font-family: 'Amiri', serif;
+  font-size: 27px;
+  margin-bottom: 8px;
+}
 
-    .contact-list {
-      max-width: 430px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
+.contacts-subtitle {
+  color: #d4c29d;
+  font-size: 13px;
+  margin-bottom: 20px;
+}
 
-    .contact-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 13px 15px;
-      border: 1px solid rgba(214,181,107,.45);
-      border-radius: 9px;
-      background: rgba(255,255,255,.035);
-      text-decoration: none;
-      color: #f8edcf;
-      transition: .3s;
-    }
+.contact-list {
+  max-width: 430px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
 
-    .contact-item:hover {
-      background: rgba(201,166,91,.13);
-      border-color: #e5c477;
-      transform: translateY(-2px);
-    }
+.contact-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 15px;
+  border: 1px solid rgba(214,181,107,.45);
+  border-radius: 9px;
+  background: rgba(255,255,255,.035);
+  text-decoration: none;
+  color: #f8edcf;
+  transition: .3s;
+}
 
-    .contact-name {
-      text-align: right;
-      font-size: 14px;
-    }
+.contact-item:hover {
+  background: rgba(201,166,91,.13);
+  border-color: #e5c477;
+  transform: translateY(-2px);
+}
 
-    .contact-number {
-      direction: ltr;
-      color: #e9ca80;
-      font-size: 14px;
-      white-space: nowrap;
-    }
+.contact-name {
+  text-align: right;
+  font-size: 14px;
+}
 
-    .call-icon {
-      color: #e9ca80;
-      font-size: 18px;
-      margin-left: 5px;
-    }
+.contact-number {
+  direction: ltr;
+  color: #e9ca80;
+  font-size: 14px;
+  white-space: nowrap;
+}
 
-    .footer {
-      margin-top: 30px;
-      color: #c8b58c;
-      font-family: 'Amiri', serif;
-      font-size: 20px;
-    }
+.call-icon {
+  color: #e9ca80;
+  font-size: 18px;
+  margin-left: 5px;
+}
 
-    .envelope-screen {
-      position: fixed;
-      inset: 0;
-      z-index: 10;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
-      padding: 20px;
-      background:
-        radial-gradient(ellipse at top, #19345c, transparent 70%),
-        linear-gradient(145deg, #061126, #102747);
-      transition: opacity .8s, visibility .8s;
-    }
+.footer {
+  margin-top: 30px;
+  color: #c8b58c;
+  font-family: 'Amiri', serif;
+  font-size: 20px;
+}
 
-    .envelope-screen.hidden {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
+/* شاشة الظرف */
+.envelope-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 20px;
+  background:
+    radial-gradient(ellipse at top, #19345c, transparent 70%),
+    linear-gradient(145deg, #061126, #102747);
+  transition: opacity .8s, visibility .8s;
+}
 
-    .envelope {
-      width: 230px;
-      height: 150px;
-      position: relative;
-      margin: 35px auto;
-      background: linear-gradient(145deg, #d9b66b, #8d682c);
-      border: 2px solid #f0d99c;
-      box-shadow: 0 12px 35px rgba(0,0,0,.4);
-      cursor: pointer;
-      animation: float 2.5s ease-in-out infinite;
-    }
+.envelope-screen.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
 
-    .envelope:before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(35deg, transparent 49%, #f1d99c 50%, transparent 51%),
-                  linear-gradient(-35deg, transparent 49%, #c39a4c 50%, transparent 51%);
-    }
+.envelope {
+  width: 230px;
+  height: 150px;
+  position: relative;
+  margin: 35px auto;
+  background: linear-gradient(145deg, #d9b66b, #8d682c);
+  border: 2px solid #f0d99c;
+  box-shadow: 0 12px 35px rgba(0,0,0,.4);
+  cursor: pointer;
+  animation: float 2.5s ease-in-out infinite;
+}
 
-    .flap {
-      position: absolute;
-      inset: 0;
-      background: #e7c77d;
-      clip-path: polygon(0 0, 100% 0, 50% 65%);
-      transform-origin: top;
-      transition: transform .8s;
-      z-index: 2;
-    }
+.envelope:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(35deg, transparent 49%, #f1d99c 50%, transparent 51%),
+    linear-gradient(-35deg, transparent 49%, #c39a4c 50%, transparent 51%);
+}
 
-    .seal {
-      position: absolute;
-      z-index: 3;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 45px;
-      height: 45px;
-      display: grid;
-      place-items: center;
-      border-radius: 50%;
-      background: #8b1e28;
-      color: #f5d98e;
-      border: 2px solid #edcf88;
-      font-family: 'Amiri', serif;
-      font-size: 24px;
-    }
+.flap {
+  position: absolute;
+  inset: 0;
+  background: #e7c77d;
+  clip-path: polygon(0 0, 100% 0, 50% 65%);
+  transform-origin: top;
+  transition: transform .8s;
+  z-index: 2;
+}
 
-    .envelope.open .flap {
-      transform: rotateX(180deg);
-    }
+.seal {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 45px;
+  height: 45px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #8b1e28;
+  color: #f5d98e;
+  border: 2px solid #edcf88;
+  font-family: 'Amiri', serif;
+  font-size: 24px;
+}
 
-    .open-text {
-      color: #f0d99c;
-      font-family: 'Amiri', serif;
-      font-size: 25px;
-      margin-top: 12px;
-    }
+.envelope.open .flap {
+  transform: rotateX(180deg);
+}
 
-    .hint {
-      color: #d4c29d;
-      font-size: 13px;
-      margin-top: 8px;
-    }
+.open-text {
+  color: #f0d99c;
+  font-family: 'Amiri', serif;
+  font-size: 25px;
+  margin-top: 12px;
+}
 
-    @keyframes float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-9px); }
-    }
+.hint {
+  color: #d4c29d;
+  font-size: 13px;
+  margin-top: 8px;
+}
 
-    @media(max-width: 400px) {
-      .invitation { padding: 30px 14px; }
-      .verse { font-size: 22px; }
-      .details { font-size: 15px; }
-      .time-box { min-width: 65px; }
-      .contact-item { padding: 11px 9px; }
-      .contact-name, .contact-number { font-size: 12px; }
-    }
-  </style>
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+@media(max-width: 400px) {
+  .invitation {
+    padding: 30px 14px;
+  }
+
+  .verse {
+    font-size: 22px;
+  }
+
+  .details {
+    font-size: 15px;
+  }
+
+  .time-box {
+    min-width: 65px;
+  }
+
+  .contact-item {
+    padding: 11px 9px;
+  }
+
+  .contact-name,
+  .contact-number {
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .envelope {
+    animation: none;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <div class="envelope-screen" id="cover">
-    <div class="ornament">✦ ❖ ✦</div>
-    <div class="small-title">دعوة زفاف</div>
+<canvas id="goldParticles"></canvas>
 
-    <div class="envelope" id="envelope" onclick="openInvitation()">
-      <div class="flap"></div>
-      <div class="seal">♥</div>
-    </div>
+<div class="envelope-screen" id="cover">
+  <div class="ornament">✦ ❖ ✦</div>
+  <div class="small-title">دعوة زفاف</div>
 
-    <div class="open-text">أحمد & R</div>
-    <div class="hint">اضغط على الظرف لفتح الدعوة</div>
+  <div class="envelope" id="envelope" onclick="openInvitation()">
+    <div class="flap"></div>
+    <div class="seal">♥</div>
   </div>
 
-  <main class="page">
-    <section class="invitation">
+  <div class="open-text">أحمد & R</div>
+  <div class="hint">اضغط على الظرف لفتح الدعوة</div>
+</div>
 
-      <div class="ornament">✦ ❖ ✦</div>
+<main class="page">
+<section class="invitation">
 
-      <div class="small-title">بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ</div>
+  <div class="ornament">✦ ❖ ✦</div>
 
-      <div class="verse">
-        ﴿ وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنْفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ﴾
-      </div>
+  <div class="small-title">بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ</div>
 
-      <div class="verse-source">سورة الروم – الآية ٢١</div>
+  <div class="verse">
+    ﴿ وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنْفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ﴾
+  </div>
 
-      <div class="gold-line"></div>
+  <div class="verse-source">سورة الروم – الآية ٢١</div>
 
-      <div class="subtitle">بكل الحب والفرح، نتشرف بدعوتكم لمشاركتنا أجمل لحظات العمر</div>
+  <div class="gold-line"></div>
 
-      <div class="names">
-        أحمد <span class="ampersand">&</span> R
-      </div>
+  <div class="subtitle">
+    بكل الحب والفرح، نتشرف بدعوتكم لمشاركتنا أجمل لحظات العمر
+  </div>
 
-      <div class="subtitle">ليلة العمر وبداية حكاية جديدة</div>
+  <div class="names">
+    أحمد <span class="ampersand">&</span> R
+  </div>
 
-      <div class="gold-line"></div>
+  <div class="subtitle">ليلة العمر وبداية حكاية جديدة</div>
 
-      <div class="details">
-        <strong>موعد حفل الزفاف</strong>
-        <div class="date">الخميس 30 سبتمبر 2027</div>
-        <strong>من الساعة 7 مساءً حتى 12 صباحًا</strong>
+  <div class="gold-line"></div>
 
-        <br><br>
+  <div class="details">
+    <strong>موعد حفل الزفاف</strong>
+    <div class="date">الخميس 30 سبتمبر 2027</div>
+    <strong>من الساعة 7 مساءً حتى 12 صباحًا</strong>
 
-        <strong>مكان الحفل</strong>
-        <br>
-        L’Amour VIP Hall
-        <br>
-        ميدان الرماية
-      </div>
+    <br><br>
 
-      <a class="action"
-         href="https://www.google.com/maps/search/?api=1&query=L%27Amour+VIP+Hall+Midan+Al+Remaya"
-         target="_blank" rel="noopener">
-        📍 موقع القاعة على الخريطة
-      </a>
+    <strong>مكان الحفل</strong>
+    <br>
+    L’Amour VIP Hall
+    <br>
+    ميدان الرماية
+  </div>
 
-      <div class="gold-line"></div>
+  <a class="action"
+     href="https://www.google.com/maps/search/?api=1&query=L%27Amour+VIP+Hall+Midan+Al+Remaya"
+     target="_blank" rel="noopener">
+    📍 موقع القاعة على الخريطة
+  </a>
 
-      <div class="subtitle">الوقت المتبقي على ليلة العمر</div>
+  <div class="gold-line"></div>
 
-      <div class="countdown" id="countdown">
-        <div class="time-box"><b id="days">--</b><span>يوم</span></div>
-        <div class="time-box"><b id="hours">--</b><span>ساعة</span></div>
-        <div class="time-box"><b id="minutes">--</b><span>دقيقة</span></div>
-        <div class="time-box"><b id="seconds">--</b><span>ثانية</span></div>
-      </div>
+  <div class="subtitle">الوقت المتبقي على ليلة العمر</div>
 
-      <button class="action music-button" id="musicBtn" onclick="toggleMusic()">
-        ♫ تشغيل موسيقى الزفاف
-      </button>
+  <div class="countdown" id="countdown">
+    <div class="time-box"><b id="days">--</b><span>يوم</span></div>
+    <div class="time-box"><b id="hours">--</b><span>ساعة</span></div>
+    <div class="time-box"><b id="minutes">--</b><span>دقيقة</span></div>
+    <div class="time-box"><b id="seconds">--</b><span>ثانية</span></div>
+  </div>
 
-      <div class="gold-line"></div>
+  <button class="action music-button" id="musicBtn" onclick="toggleMusic()">
+    ♫ تشغيل موسيقى الزفاف
+  </button>
 
-      <div class="contacts-title">للتواصل والاستفسار</div>
-      <div class="contacts-subtitle">يسعدنا تواصلكم معنا ♥</div>
+  <div class="gold-line"></div>
 
-      <div class="contact-list">
+  <div class="contacts-title">للتواصل والاستفسار</div>
+  <div class="contacts-subtitle">يسعدنا تواصلكم معنا ♥</div>
 
-        <a class="contact-item" href="tel:+201227344266">
-          <span class="contact-name">أ/ محمد حلمي – والد العريس</span>
-          <span class="contact-number"><span class="call-icon">☎</span>01227344266</span>
-        </a>
+  <div class="contact-list">
 
-        <a class="contact-item" href="tel:+201127220153">
-          <span class="contact-name">أ/ أحمد إسماعيل – والد العروس</span>
-          <span class="contact-number"><span class="call-icon">☎</span>01127220153</span>
-        </a>
+    <a class="contact-item" href="tel:+201227344266">
+      <span class="contact-name">أ/ محمد حلمي – والد العريس</span>
+      <span class="contact-number">☎ 01227344266</span>
+    </a>
 
-        <a class="contact-item" href="tel:+201126208430">
-          <span class="contact-name">أحمد محمد حلمي</span>
-          <span class="contact-number"><span class="call-icon">☎</span>01126208430</span>
-        </a>
+    <a class="contact-item" href="tel:+201127220153">
+      <span class="contact-name">أ/ أحمد إسماعيل – والد العروس</span>
+      <span class="contact-number">☎ 01127220153</span>
+    </a>
 
-        <a class="contact-item" href="tel:+201158374479">
-          <span class="contact-name">محمود محمد حلمي</span>
-          <span class="contact-number"><span class="call-icon">☎</span>01158374479</span>
-        </a>
+    <a class="contact-item" href="tel:+201126208430">
+      <span class="contact-name">أحمد محمد حلمي</span>
+      <span class="contact-number">☎ 01126208430</span>
+    </a>
 
-        <a class="contact-item" href="tel:+201124051419">
-          <span class="contact-name">عبدالله أحمد إسماعيل</span>
-          <span class="contact-number"><span class="call-icon">☎</span>01124051419</span>
-        </a>
+    <a class="contact-item" href="tel:+201158374479">
+      <span class="contact-name">محمود محمد حلمي</span>
+      <span class="contact-number">☎ 01158374479</span>
+    </a>
 
-      </div>
+    <a class="contact-item" href="tel:+201124051419">
+      <span class="contact-name">عبدالله أحمد إسماعيل</span>
+      <span class="contact-number">☎ 01124051419</span>
+    </a>
 
-      <div class="gold-line"></div>
+  </div>
 
-      <div class="footer">
-        حضوركم يزيد فرحتنا ويكمل سعادتنا ♥
-      </div>
+  <div class="gold-line"></div>
 
-      <div class="ornament">✦ ❖ ✦</div>
+  <div class="footer">
+    حضوركم يزيد فرحتنا ويكمل سعادتنا ♥
+  </div>
 
-    </section>
-  </main>
+  <div class="ornament">✦ ❖ ✦</div>
 
-  <audio id="weddingMusic" src="music.mp3.mp3" preload="auto" loop></audio>
+</section>
+</main>
 
-  <script>
-    const cover = document.getElementById('cover');
-    const envelope = document.getElementById('envelope');
-    const music = document.getElementById('weddingMusic');
-    const musicBtn = document.getElementById('musicBtn');
+<audio id="weddingMusic" src="music.mp3.mp3" preload="auto" loop></audio>
 
-    let invitationOpened = false;
+<script>
+/* تشغيل الظرف والموسيقى */
+const cover = document.getElementById('cover');
+const envelope = document.getElementById('envelope');
+const music = document.getElementById('weddingMusic');
+const musicBtn = document.getElementById('musicBtn');
 
-    function openInvitation() {
-      if (invitationOpened) return;
-      invitationOpened = true;
+let invitationOpened = false;
 
-      envelope.classList.add('open');
+function openInvitation() {
+  if (invitationOpened) return;
+  invitationOpened = true;
 
-      // محاولة تشغيل الموسيقى مباشرة من ضغطة فتح الظرف
-      music.play().then(() => {
-        musicBtn.textContent = 'Ⅱ إيقاف الموسيقى';
-      }).catch(() => {
-        musicBtn.textContent = '♫ اضغط لتشغيل الموسيقى';
-      });
+  envelope.classList.add('open');
 
-      setTimeout(() => {
-        cover.classList.add('hidden');
-      }, 650);
-    }
+  music.play().then(() => {
+    musicBtn.textContent = 'Ⅱ إيقاف الموسيقى';
+  }).catch(() => {
+    musicBtn.textContent = '♫ اضغط لتشغيل الموسيقى';
+  });
 
-    function toggleMusic() {
-      if (music.paused) {
-        music.play().then(() => {
-          musicBtn.textContent = 'Ⅱ إيقاف الموسيقى';
-        }).catch(() => {
-          musicBtn.textContent = 'تعذر التشغيل - اضغط مرة أخرى';
-        });
-      } else {
-        music.pause();
-        musicBtn.textContent = '♫ تشغيل موسيقى الزفاف';
-      }
-    }
+  setTimeout(() => {
+    cover.classList.add('hidden');
+  }, 650);
+}
 
-    music.addEventListener('ended', () => {
-      musicBtn.textContent = '♫ تشغيل موسيقى الزفاف';
+function toggleMusic() {
+  if (music.paused) {
+    music.play().then(() => {
+      musicBtn.textContent = 'Ⅱ إيقاف الموسيقى';
+    }).catch(() => {
+      musicBtn.textContent = 'تعذر التشغيل - حاول مرة أخرى';
     });
+  } else {
+    music.pause();
+    musicBtn.textContent = '♫ تشغيل موسيقى الزفاف';
+  }
+}
 
-    const weddingDate = new Date('2027-09-30T19:00:00+03:00').getTime();
+/* الذرات الذهبية المتحركة */
+const canvas = document.getElementById('goldParticles');
+const ctx = canvas.getContext('2d');
 
-    function updateCountdown() {
-      const now = Date.now();
-      const distance = weddingDate - now;
+let particles = [];
+let animationFrame;
+let lastFrame = 0;
 
-      if (distance <= 0) {
-        document.getElementById('countdown').innerHTML =
-          'أجمل ليلة بدأت ♥';
-        return;
-      }
+function resizeCanvas() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-      document.getElementById('days').textContent =
-        Math.floor(distance / (1000 * 60 * 60 * 24));
+  canvas.width = window.innerWidth * dpr;
+  canvas.height = window.innerHeight * dpr;
 
-      document.getElementById('hours').textContent =
-        Math.floor((distance / (1000 * 60 * 60)) % 24);
+  canvas.style.width = window.innerWidth + 'px';
+  canvas.style.height = window.innerHeight + 'px';
 
-      document.getElementById('minutes').textContent =
-        Math.floor((distance / (1000 * 60)) % 60);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      document.getElementById('seconds').textContent =
-        Math.floor((distance / 1000) % 60);
+  const count = Math.min(
+    85,
+    Math.max(35, Math.floor(window.innerWidth * window.innerHeight / 11000))
+  );
+
+  particles = Array.from({ length: count }, () => ({
+    x: Math.random() * window.innerWidth,
+    y: Math.random() * window.innerHeight,
+    size: Math.random() * 1.5 + 0.5,
+    speed: Math.random() * 0.35 + 0.12,
+    opacity: Math.random() * 0.65 + 0.2,
+    phase: Math.random() * Math.PI * 2
+  }));
+}
+
+function animateGoldParticles(timestamp) {
+  animationFrame = requestAnimationFrame(animateGoldParticles);
+
+  if (timestamp - lastFrame < 33) return;
+  lastFrame = timestamp;
+
+  ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+  const time = timestamp / 1000;
+
+  particles.forEach(p => {
+    p.y -= p.speed;
+    p.x += Math.sin(time + p.phase) * 0.22;
+
+    if (p.y < -5) {
+      p.y = window.innerHeight + 5;
+      p.x = Math.random() * window.innerWidth;
     }
 
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
-  </script>
+    const glow = 0.3 + Math.abs(
+      Math.sin(time * 1.5 + p.phase)
+    ) * 0.7;
+
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+    ctx.fillStyle =
+      `rgba(239, 202, 119, ${p.opacity * glow})`;
+    ctx.shadowBlur = 8;
+    ctx.shadowColor = '#e9c56f';
+    ctx.fill();
+  });
+
+  ctx.shadowBlur = 0;
+}
+
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+animateGoldParticles(0);
+
+/* العد التنازلي */
+const weddingDate =
+  new Date('2027-09-30T19:00:00+03:00').getTime();
+
+function updateCountdown() {
+  const now = Date.now();
+  const distance = weddingDate - now;
+
+  if (distance <= 0) {
+    document.getElementById('countdown').innerHTML =
+      'أجمل ليلة بدأت ♥';
+    return;
+  }
+
+  document.getElementById('days').textContent =
+    Math.floor(distance / (1000 * 60 * 60 * 24));
+
+  document.getElementById('hours').textContent =
+    Math.floor((distance / (1000 * 60 * 60)) % 24);
+
+  document.getElementById('minutes').textContent =
+    Math.floor((distance / (1000 * 60)) % 60);
+
+  document.getElementById('seconds').textContent =
+    Math.floor((distance / 1000) % 60);
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+</script>
 
 </body>
 </html>
