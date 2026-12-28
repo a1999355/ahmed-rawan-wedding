@@ -1,12 +1,10 @@
-
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#07152d">
-  <title>دعوة زفاف أحمد وروان</title>
+  <title>دعوة زفاف أحمد و R</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -178,6 +176,65 @@
       color: #e9ca80;
     }
 
+    .contacts-title {
+      color: #e9ca80;
+      font-family: 'Amiri', serif;
+      font-size: 27px;
+      margin-bottom: 8px;
+    }
+
+    .contacts-subtitle {
+      color: #d4c29d;
+      font-size: 13px;
+      margin-bottom: 20px;
+    }
+
+    .contact-list {
+      max-width: 430px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .contact-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 15px;
+      border: 1px solid rgba(214,181,107,.45);
+      border-radius: 9px;
+      background: rgba(255,255,255,.035);
+      text-decoration: none;
+      color: #f8edcf;
+      transition: .3s;
+    }
+
+    .contact-item:hover {
+      background: rgba(201,166,91,.13);
+      border-color: #e5c477;
+      transform: translateY(-2px);
+    }
+
+    .contact-name {
+      text-align: right;
+      font-size: 14px;
+    }
+
+    .contact-number {
+      direction: ltr;
+      color: #e9ca80;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+
+    .call-icon {
+      color: #e9ca80;
+      font-size: 18px;
+      margin-left: 5px;
+    }
+
     .footer {
       margin-top: 30px;
       color: #c8b58c;
@@ -281,6 +338,8 @@
       .verse { font-size: 22px; }
       .details { font-size: 15px; }
       .time-box { min-width: 65px; }
+      .contact-item { padding: 11px 9px; }
+      .contact-name, .contact-number { font-size: 12px; }
     }
   </style>
 </head>
@@ -296,7 +355,7 @@
       <div class="seal">♥</div>
     </div>
 
-    <div class="open-text">أحمد & روان</div>
+    <div class="open-text">أحمد & R</div>
     <div class="hint">اضغط على الظرف لفتح الدعوة</div>
   </div>
 
@@ -318,7 +377,7 @@
       <div class="subtitle">بكل الحب والفرح، نتشرف بدعوتكم لمشاركتنا أجمل لحظات العمر</div>
 
       <div class="names">
-        أحمد <span class="ampersand">&</span> روان
+        أحمد <span class="ampersand">&</span> R
       </div>
 
       <div class="subtitle">ليلة العمر وبداية حكاية جديدة</div>
@@ -360,6 +419,42 @@
         ♫ تشغيل موسيقى الزفاف
       </button>
 
+      <div class="gold-line"></div>
+
+      <div class="contacts-title">للتواصل والاستفسار</div>
+      <div class="contacts-subtitle">يسعدنا تواصلكم معنا ♥</div>
+
+      <div class="contact-list">
+
+        <a class="contact-item" href="tel:+201227344266">
+          <span class="contact-name">أ/ محمد حلمي – والد العريس</span>
+          <span class="contact-number"><span class="call-icon">☎</span>01227344266</span>
+        </a>
+
+        <a class="contact-item" href="tel:+201127220153">
+          <span class="contact-name">أ/ أحمد إسماعيل – والد العروس</span>
+          <span class="contact-number"><span class="call-icon">☎</span>01127220153</span>
+        </a>
+
+        <a class="contact-item" href="tel:+201126208430">
+          <span class="contact-name">أحمد محمد حلمي</span>
+          <span class="contact-number"><span class="call-icon">☎</span>01126208430</span>
+        </a>
+
+        <a class="contact-item" href="tel:+201158374479">
+          <span class="contact-name">محمود محمد حلمي</span>
+          <span class="contact-number"><span class="call-icon">☎</span>01158374479</span>
+        </a>
+
+        <a class="contact-item" href="tel:+201124051419">
+          <span class="contact-name">عبدالله أحمد إسماعيل</span>
+          <span class="contact-number"><span class="call-icon">☎</span>01124051419</span>
+        </a>
+
+      </div>
+
+      <div class="gold-line"></div>
+
       <div class="footer">
         حضوركم يزيد فرحتنا ويكمل سعادتنا ♥
       </div>
@@ -377,8 +472,20 @@
     const music = document.getElementById('weddingMusic');
     const musicBtn = document.getElementById('musicBtn');
 
+    let invitationOpened = false;
+
     function openInvitation() {
+      if (invitationOpened) return;
+      invitationOpened = true;
+
       envelope.classList.add('open');
+
+      // محاولة تشغيل الموسيقى مباشرة من ضغطة فتح الظرف
+      music.play().then(() => {
+        musicBtn.textContent = 'Ⅱ إيقاف الموسيقى';
+      }).catch(() => {
+        musicBtn.textContent = '♫ اضغط لتشغيل الموسيقى';
+      });
 
       setTimeout(() => {
         cover.classList.add('hidden');
@@ -397,6 +504,10 @@
         musicBtn.textContent = '♫ تشغيل موسيقى الزفاف';
       }
     }
+
+    music.addEventListener('ended', () => {
+      musicBtn.textContent = '♫ تشغيل موسيقى الزفاف';
+    });
 
     const weddingDate = new Date('2027-09-30T19:00:00+03:00').getTime();
 
