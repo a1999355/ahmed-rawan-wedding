@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>دعوة زفاف أحمد و R</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
 body{
@@ -107,23 +110,38 @@ h1{
  margin:12px 0;
  text-shadow:0 0 15px #d8b45e55;
 }
+/* زخرفة أسماء العروسين */
 .names{
- font-size:35px;
- margin:22px 0;
- color:#fff0c5;
  display:flex;
  align-items:center;
  justify-content:center;
- gap:19px;
- text-shadow:0 0 18px #e8c87955;
+ gap:25px;
+ margin:30px 0;
+}
+.names .ahmed{
+ font-family:'Amiri',serif;
+ font-size:57px;
+ font-weight:700;
+ color:#ffe6a3;
+ text-shadow:
+ 0 0 8px #e8c879,
+ 0 0 20px #d8b45e77;
 }
 .names .separator{
- display:inline-block;
  width:2px;
- height:46px;
+ height:55px;
  border-radius:5px;
  background:linear-gradient(to bottom,transparent,#f5d487 20%,#fff0bc 50%,#f5d487 80%,transparent);
  box-shadow:0 0 10px #e8c879;
+}
+.names .letter-r{
+ font-family:'Great Vibes',cursive;
+ font-size:82px;
+ color:#f5d487;
+ text-shadow:
+ 0 0 8px #f5d487,
+ 0 0 22px #e8c87999;
+ line-height:1.2;
 }
 .gold-line{
  width:160px;
@@ -192,20 +210,6 @@ h1{
  font-size:12px;
  color:#d9c69b;
 }
-.contact a{
- display:block;
- color:#ffe2a0;
- text-decoration:none;
- padding:11px 5px;
- border-bottom:1px solid #ffffff20;
- font-size:16px;
- transition:.3s;
-}
-.contact a:last-child{border-bottom:none}
-.contact a:active{
- color:white;
- background:#ffffff12;
-}
 .map-button,.music-button{
  display:inline-block;
  background:linear-gradient(135deg,#f1d58d,#b88c40);
@@ -219,10 +223,17 @@ h1{
  margin:12px;
  box-shadow:0 5px 18px #0003;
 }
+/* العبارة الختامية */
 footer{
- padding:22px 10px;
- color:#cdbb91;
- font-size:14px;
+ padding:30px 10px;
+ color:#ffe2a0;
+ font-family:'Amiri',serif;
+ font-size:25px;
+ font-weight:700;
+ line-height:1.9;
+ text-shadow:
+ 0 0 8px #e8c87988,
+ 0 0 18px #d8b45e55;
 }
 @keyframes floatEnvelope{
  0%,100%{transform:translateY(0)}
@@ -238,10 +249,12 @@ footer{
 }
 @media(max-width:480px){
  h1{font-size:32px}
- .names{font-size:30px}
+ .names .ahmed{font-size:48px}
+ .names .letter-r{font-size:72px}
  .verse{font-size:17px}
  .section{padding:20px 13px}
  .date{font-size:22px}
+ footer{font-size:23px}
 }
 </style>
 </head>
@@ -264,9 +277,9 @@ footer{
  <p>بسم الله الرحمن الرحيم</p>
  <h1>دعوة زفاف</h1>
  <div class="names">
-  <span>أحمد</span>
+  <span class="ahmed">أحمد</span>
   <span class="separator"></span>
-  <span>R</span>
+  <span class="letter-r">R</span>
  </div>
  <div class="gold-line"></div>
  <section class="section verse">
@@ -299,19 +312,13 @@ footer{
    <div class="unit"><strong id="seconds">--</strong><small>ثانية</small></div>
   </div>
  </section>
- <section class="section contact">
-  <h2>للتواصل</h2>
-  <a href="tel:+201227344266">أ/ محمد حلمي – والد العريس<br>01227344266</a>
-  <a href="tel:+201127220153">أ/ أحمد إسماعيل – والد العروس<br>01127220153</a>
-  <a href="tel:+201126208430">أحمد محمد حلمي<br>01126208430</a>
-  <a href="tel:+201158374479">محمود محمد حلمي<br>01158374479</a>
-  <a href="tel:+201124051419">عبدالله أحمد إسماعيل<br>01124051419</a>
- </section>
  <button class="music-button" onclick="toggleMusic()" id="musicButton">
   إيقاف الموسيقى ♫
  </button>
  <div class="ornament">✧ ✦ ✧</div>
- <footer>نسعد بوجودكم ومشاركتكم أجمل لحظاتنا ❤️</footer>
+ <footer>
+  نسعد بوجودكم ومشاركتكم أجمل لحظاتنا ❤️
+ </footer>
 </div>
 </main>
 <script>
