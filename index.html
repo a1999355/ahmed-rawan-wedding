@@ -153,58 +153,56 @@ body{
  margin:8px 0;
 }
 
-/* الإطار الملكي لبداية الدعوة */
+/* الإطار الذهبي المنحني لبداية الدعوة */
 
 .intro-frame{
  width:min(720px,100%);
  margin:22px auto 28px;
- padding:38px 20px;
+ padding:38px 24px;
  position:relative;
  overflow:visible;
+ border:1px solid #c5a052;
+ border-radius:48px 18px 48px 18px;
  background:
- radial-gradient(ellipse at center,#d8b45e0b,transparent 70%),
- linear-gradient(145deg,#ffffff0b,#ffffff02);
+ linear-gradient(145deg,#ffffff0c,#ffffff04);
  box-shadow:
- 0 12px 35px #0003,
- inset 0 0 35px #d8b45e0a;
+ 0 8px 30px #0002,
+ inset 0 0 20px #d8b45e08;
  animation:appear 1.5s ease both;
 }
 
-/* خطوط الإطار المفتوحة */
+/* إطار داخلي رفيع يعطي عمقاً وأناقة */
 
 .intro-frame:before{
  content:"";
  position:absolute;
- inset:0;
+ inset:7px;
+ border:1px solid #d8b45e55;
+ border-radius:40px 12px 40px 12px;
  pointer-events:none;
- background:
- linear-gradient(#d8b45e,#d8b45e) top left / 34% 1px no-repeat,
- linear-gradient(#d8b45e,#d8b45e) top right / 34% 1px no-repeat,
- linear-gradient(#d8b45e,#d8b45e) bottom left / 34% 1px no-repeat,
- linear-gradient(#d8b45e,#d8b45e) bottom right / 34% 1px no-repeat,
- linear-gradient(#d8b45e,#d8b45e) top left / 1px 32% no-repeat,
- linear-gradient(#d8b45e,#d8b45e) top right / 1px 32% no-repeat,
- linear-gradient(#d8b45e,#d8b45e) bottom left / 1px 32% no-repeat,
- linear-gradient(#d8b45e,#d8b45e) bottom right / 1px 32% no-repeat;
- filter:drop-shadow(0 0 5px #e8c879);
 }
 
-/* زخارف الزوايا */
+/* زخرفة ذهبية صغيرة في منتصف الإطار */
 
-.corner{
+.frame-ornament{
  position:absolute;
+ left:50%;
+ transform:translateX(-50%);
  z-index:2;
- color:#f5d487;
- font-size:29px;
+ color:#e9c46a;
+ background:#10203c;
+ padding:0 13px;
+ font-size:21px;
  line-height:1;
- text-shadow:0 0 7px #e8c879,0 0 17px #d8b45e;
- animation:cornerGlow 3s ease-in-out infinite alternate;
 }
 
-.corner.top-right{top:-14px;right:-10px}
-.corner.top-left{top:-14px;left:-10px}
-.corner.bottom-right{bottom:-14px;right:-10px}
-.corner.bottom-left{bottom:-14px;left:-10px}
+.frame-ornament.top{
+ top:-10px;
+}
+
+.frame-ornament.bottom{
+ bottom:-10px;
+}
 
 .intro-frame .bismillah{
  font-family:'Amiri',serif;
@@ -212,8 +210,8 @@ body{
  font-weight:700;
  margin:5px auto 22px;
  color:#ffe9ad;
- text-shadow:0 0 5px #f5d487,0 0 13px #e8c879,0 0 27px #d8b45e99;
- animation:bismillahGlow 3s ease-in-out infinite alternate;
+ text-shadow:none;
+ animation:none;
 }
 
 .intro-frame h1{
@@ -222,8 +220,8 @@ body{
  font-weight:700;
  color:#ffe9ad;
  margin:15px 0 24px;
- text-shadow:0 0 5px #f5d487,0 0 13px #e8c879,0 0 27px #d8b45e99;
- animation:bismillahGlow 3s ease-in-out infinite alternate;
+ text-shadow:none;
+ animation:none;
 }
 
 .names{
@@ -245,7 +243,7 @@ body{
  background-clip:text;
  color:transparent;
  animation:goldShimmer 4s linear infinite;
- filter:drop-shadow(0 0 5px #e8c879) drop-shadow(0 0 12px #d8b45e);
+ filter:none;
 }
 
 .names .ahmed{font-size:68px}
@@ -256,7 +254,7 @@ body{
  height:60px;
  border-radius:5px;
  background:linear-gradient(to bottom,transparent,#f5d487 20%,#fff0bc 50%,#f5d487 80%,transparent);
- box-shadow:0 0 10px #e8c879;
+ box-shadow:none;
 }
 
 .gold-line{
@@ -300,14 +298,6 @@ body{
  line-height:2.3;
  color:#fff0c5;
 }
-
-.date{
- font-size:25px;
- color:#ffe1a0;
- margin:12px 0;
-}
-
-.details{font-size:18px}
 
 /* صورة الطفولة */
 
@@ -474,27 +464,22 @@ footer{
  100%{background-position:-150% center}
 }
 
-@keyframes bismillahGlow{
- from{text-shadow:0 0 5px #f5d487,0 0 12px #e8c879}
- to{text-shadow:0 0 12px #fff0bc,0 0 28px #d8b45e}
-}
-
-@keyframes cornerGlow{
- from{opacity:.75;text-shadow:0 0 5px #e8c879}
- to{opacity:1;text-shadow:0 0 12px #fff0bc,0 0 25px #d8b45e}
-}
-
 @media(max-width:480px){
 
  .intro-frame{
-  padding:30px 12px;
+  padding:30px 15px;
   margin:20px auto;
+  border-radius:38px 15px 38px 15px;
+ }
+
+ .intro-frame:before{
+  border-radius:31px 10px 31px 10px;
  }
 
  .intro-frame .bismillah{font-size:27px}
  .intro-frame h1{font-size:29px}
 
- .corner{font-size:24px}
+ .frame-ornament{font-size:18px}
 
  .names{gap:15px}
  .names .ahmed{font-size:53px}
@@ -546,14 +531,12 @@ footer{
 
 <div class="content">
 
- <!-- بداية الدعوة داخل الإطار الملكي -->
+ <!-- بداية الدعوة داخل الإطار الذهبي المنحني -->
 
  <section class="intro-frame">
 
-  <span class="corner top-right">❈</span>
-  <span class="corner top-left">❈</span>
-  <span class="corner bottom-right">❈</span>
-  <span class="corner bottom-left">❈</span>
+  <span class="frame-ornament top">✧</span>
+  <span class="frame-ornament bottom">✧</span>
 
   <div class="bismillah">
    بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
