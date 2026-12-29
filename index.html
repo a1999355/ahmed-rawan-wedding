@@ -1,41 +1,365 @@
 
-name: Deploy Wedding Invitation
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8f3e9">
+<title>دعوة زفاف أحمد وروان</title>
 
-on:
-  push:
-    branches:
-      - main
-  workflow_dispatch:
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-permissions:
-  contents: read
-  pages: write
-  id-token: write
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;
+ background:#f8f4ec;
+ color:#55452e;
+ font-family:'Cairo',sans-serif;
+ text-align:center;
+ overflow-x:hidden;
+}
+.page{
+ width:min(100%,760px);
+ margin:auto;
+ padding:22px 15px 35px;
+}
+.hero{
+ position:relative;
+ padding:42px 20px 35px;
+ border:1px solid #d4b779;
+ border-radius:48px 48px 20px 20px;
+ background:linear-gradient(145deg,#fffdf8,#f5eddd);
+ box-shadow:0 10px 35px rgba(119,91,42,.07);
+ overflow:hidden;
+}
+.hero:before{
+ content:"";
+ position:absolute;
+ inset:9px;
+ border:1px solid #e7d8b5;
+ border-radius:40px 40px 15px 15px;
+ pointer-events:none;
+}
+.bismillah{
+ position:relative;
+ font-family:'Amiri',serif;
+ font-size:29px;
+ color:#98733a;
+ margin-bottom:17px;
+}
+.intro{
+ position:relative;
+ font-size:17px;
+ color:#80683f;
+ margin:0 0 13px;
+}
+.intro-frame{
+ position:relative;
+ width:min(100%,480px);
+ margin:15px auto 17px;
+ padding:27px 14px 25px;
+ border:1.5px solid #b99554;
+ border-radius:42px 42px 18px 18px;
+ background:rgba(255,255,255,.32);
+}
+.intro-frame:before{
+ content:"";
+ position:absolute;
+ inset:6px;
+ border:1px solid #e1cda5;
+ border-radius:35px 35px 13px 13px;
+ pointer-events:none;
+}
+.ornament{
+ color:#b18a48;
+ font-size:20px;
+ line-height:1;
+ margin:0 0 9px;
+}
+.names{
+ position:relative;
+ font-family:'Amiri',serif;
+ font-size:clamp(42px,10vw,65px);
+ line-height:1.5;
+ color:#96713a;
+ font-weight:700;
+}
+.amp{
+ display:inline-block;
+ color:#c09b5b;
+ font-size:27px;
+ margin:0 8px;
+}
+.subtitle{
+ font-family:'Amiri',serif;
+ font-size:23px;
+ color:#80663c;
+ margin:10px 0 0;
+}
+.small-flower{
+ color:#c1a16a;
+ font-size:23px;
+ margin:16px 0 0;
+}
+.section{
+ margin:25px 0;
+ padding:27px 19px;
+ border:1px solid #e4d6b9;
+ border-radius:24px;
+ background:#fffdf8;
+}
+.section-title{
+ font-family:'Amiri',serif;
+ font-size:28px;
+ color:#96713a;
+ margin:0 0 17px;
+}
+.date-line{
+ font-size:20px;
+ color:#6f5937;
+ font-weight:700;
+}
+.date-details{
+ color:#92784f;
+ font-size:16px;
+ margin-top:8px;
+}
+.countdown{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:9px;
+ margin-top:22px;
+ direction:rtl;
+}
+.time-box{
+ padding:13px 5px;
+ border:1px solid #e5d4b0;
+ border-radius:15px;
+ background:#faf5e9;
+}
+.time-number{
+ display:block;
+ font-size:27px;
+ font-weight:800;
+ color:#98733a;
+ font-variant-numeric:tabular-nums;
+}
+.time-label{
+ font-size:12px;
+ color:#8b7655;
+}
+.photo{
+ display:block;
+ width:100%;
+ height:auto;
+ border-radius:18px;
+ border:1px solid #e0cfaa;
+ margin:12px auto;
+}
+.memory-text{
+ font-family:'Amiri',serif;
+ font-size:23px;
+ line-height:1.9;
+ color:#80663f;
+ margin:15px 0 0;
+}
+.venue-name{
+ font-family:'Amiri',serif;
+ font-size:29px;
+ color:#98733a;
+ margin:5px 0;
+}
+.venue-location{
+ color:#8b7655;
+ margin:5px 0 17px;
+}
+.map-button,.music-button{
+ display:inline-block;
+ text-decoration:none;
+ border:1px solid #b99554;
+ border-radius:30px;
+ padding:11px 25px;
+ color:#80602d;
+ background:#f8f0df;
+ font-family:'Cairo',sans-serif;
+ font-size:15px;
+ font-weight:700;
+ cursor:pointer;
+ transition:.2s;
+}
+.map-button:hover,.music-button:hover{
+ background:#eee0c1;
+}
+.footer{
+ padding:23px 10px 8px;
+ color:#92784f;
+ font-family:'Amiri',serif;
+ font-size:22px;
+}
+.footer-mark{
+ color:#b18a48;
+ font-size:21px;
+ margin-bottom:7px;
+}
+@media(max-width:420px){
+ .hero{padding:35px 13px 28px}
+ .section{padding:23px 13px}
+ .countdown{gap:6px}
+ .time-number{font-size:23px}
+ .time-label{font-size:11px}
+ .memory-text{font-size:21px}
+}
+</style>
+</head>
 
-concurrency:
-  group: pages
-  cancel-in-progress: true
+<body>
+<main class="page">
 
-jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+ <header class="hero">
+  <div class="bismillah">بسم الله الرحمن الرحيم</div>
+  <p class="intro">نتشرف بحضوركم حفل زفاف</p>
 
-    runs-on: ubuntu-latest
+  <div class="intro-frame">
+   <div class="ornament">✧</div>
+   <div class="names">
+    أحمد <span class="amp">&amp;</span> روان
+   </div>
+   <div class="ornament">✧</div>
+  </div>
 
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+  <p class="subtitle">حكاية حب... وبداية أجمل عمر ❤️</p>
+  <div class="small-flower">❀</div>
+ </header>
 
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
+ <section class="section">
+  <h2 class="section-title">موعدنا مع أجمل ليلة</h2>
+  <div class="date-line">الخميس · 30 سبتمبر 2027</div>
+  <div class="date-details">من الساعة 7 مساءً حتى 12 صباحًا</div>
 
-      - name: Upload website files
-        uses: actions/upload-pages-artifact@v4
-        with:
-          path: .
+  <div class="countdown" id="countdown">
+   <div class="time-box">
+    <span class="time-number" id="days">000</span>
+    <span class="time-label">يوم</span>
+   </div>
+   <div class="time-box">
+    <span class="time-number" id="hours">00</span>
+    <span class="time-label">ساعة</span>
+   </div>
+   <div class="time-box">
+    <span class="time-number" id="minutes">00</span>
+    <span class="time-label">دقيقة</span>
+   </div>
+   <div class="time-box">
+    <span class="time-number" id="seconds">00</span>
+    <span class="time-label">ثانية</span>
+   </div>
+  </div>
+ </section>
 
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+ <section class="section">
+  <img class="photo"
+       src="childhood.jpg.PNG"
+       alt="صورة من ذكريات الطفولة"
+       loading="lazy">
+  <p class="memory-text">
+   لكلٍ منا ذكريات طفولة…<br>
+   واليوم جمعتنا أجمل بداية
+  </p>
+ </section>
+
+ <section class="section">
+  <h2 class="section-title">في انتظاركم</h2>
+  <img class="photo"
+       src="lamour-hall.jpeg..JPG"
+       alt="قاعة لامور"
+       loading="lazy">
+  <div class="venue-name">قاعة لامور</div>
+  <p class="venue-location">ميدان الرماية</p>
+  <a class="map-button"
+     href="https://www.google.com/maps/search/?api=1&query=L%27Amour+Hall+Midan+Al+Remaya"
+     target="_blank"
+     rel="noopener">
+    الوصول إلى القاعة عبر خرائط جوجل
+   </a>
+ </section>
+
+ <section class="section">
+  <h2 class="section-title">ننتظركم بكل حب</h2>
+  <p class="memory-text">
+   وجودكم يكمّل فرحتنا،<br>
+   ومشاركتكم تجعل يومنا أجمل
+  </p>
+ </section>
+
+ <div class="footer">
+  <div class="footer-mark">✧ ❀ ✧</div>
+  نسعد بوجودكم ومشاركتكم أجمل لحظاتنا
+ </div>
+
+ <div style="margin-top:12px">
+  <button class="music-button" id="musicButton" type="button">
+   ♪ تشغيل الموسيقى
+  </button>
+ </div>
+
+ <audio id="weddingMusic" loop preload="auto">
+  <source src="music.mp3.mp3" type="audio/mpeg">
+ </audio>
+
+</main>
+
+<script>
+const weddingDate = new Date("2027-09-30T19:00:00").getTime();
+
+function updateCountdown(){
+ const now = Date.now();
+ const distance = weddingDate - now;
+
+ if(distance <= 0){
+  document.getElementById("countdown").innerHTML =
+   '<div style="grid-column:1/-1;color:#98733a;font-weight:700">أجمل يوم بدأ ❤️</div>';
+  return;
+ }
+
+ const days = Math.floor(distance / (1000*60*60*24));
+ const hours = Math.floor((distance % (1000*60*60*24)) / (1000*60*60));
+ const minutes = Math.floor((distance % (1000*60*60)) / (1000*60));
+ const seconds = Math.floor((distance % (1000*60)) / 1000);
+
+ document.getElementById("days").textContent = days;
+ document.getElementById("hours").textContent = String(hours).padStart(2,"0");
+ document.getElementById("minutes").textContent = String(minutes).padStart(2,"0");
+ document.getElementById("seconds").textContent = String(seconds).padStart(2,"0");
+}
+
+updateCountdown();
+setInterval(updateCountdown,1000);
+
+const music = document.getElementById("weddingMusic");
+const musicButton = document.getElementById("musicButton");
+
+musicButton.addEventListener("click", async function(){
+ if(music.paused){
+  try{
+   await music.play();
+   musicButton.textContent = "Ⅱ إيقاف الموسيقى";
+  }catch(error){
+   musicButton.textContent = "تعذر تشغيل الموسيقى";
+  }
+ }else{
+  music.pause();
+  musicButton.textContent = "♪ تشغيل الموسيقى";
+ }
+});
+
+music.addEventListener("ended",function(){
+ musicButton.textContent = "♪ تشغيل الموسيقى";
+});
+</script>
+
+</body>
+</html>
